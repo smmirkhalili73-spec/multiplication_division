@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تمرین ضرب و تقسیم</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f3f6fb; color: #172033; line-height: 1.9;
+    }
+    main { max-width: 850px; margin: auto; }
+    h1 { text-align: center; margin: 0 0 24px; color: #183b70; }
+    .card {
+      background: white; border-radius: 16px; padding: 22px;
+      margin: 18px 0; box-shadow: 0 5px 22px #17203312;
+      border: 1px solid #e4eaf3;
+    }
+    h2 { margin-top: 0; color: #24549a; font-size: 1.25rem; }
+    button {
+      border: 0; border-radius: 10px; padding: 11px 20px;
+      background: #245db5; color: white; font: inherit;
+      cursor: pointer; margin-top: 12px;
+    }
+    button:hover { background: #19498f; }
+    .numbers { display: flex; flex-wrap: wrap; gap: 12px; }
+    .number {
+      flex: 1 1 220px; background: #f2f6fd; padding: 12px 16px;
+      border-radius: 10px; border: 1px solid #dce7f7;
+    }
+    .value { font-size: 1.2rem; font-weight: bold; direction: ltr; text-align: right; overflow-wrap: anywhere; }
+    .result {
+      background: #eef8f1; border-right: 4px solid #29965a;
+      padding: 12px 15px; border-radius: 8px; margin-top: 14px;
+      overflow-wrap: anywhere;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 9px; border-bottom: 1px solid #e5eaf1; text-align: center; }
+    th { background: #f2f6fd; }
+    .muted { color: #64748b; font-size: .9rem; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    @media (max-width: 520px) { .card { padding: 16px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>برنامه تمرین ضرب و تقسیم</h1>
+
+  <section class="card">
+    <h2>بخش اول: ضرب دو عدد ۵ رقمی</h2>
+    <div class="numbers">
+      <div class="number">عدد اول<div class="value" id="num1">—</div></div>
+      <div class="number">عدد دوم<div class="value" id="num2">—</div></div>
+    </div>
+    <div class="result" id="multiplyResult">برای تولید اعداد، روی دکمه بزنید.</div>
+    <h3>ضرب تک‌تک ارقام عدد دوم در عدد اول</h3>
+    <div id="digitResults" class="muted">نتایج در این قسمت نمایش داده می‌شوند.</div>
+    <button onclick="generateMultiplication()">تولید اعداد و محاسبه ضرب</button>
+  </section>
+
+  <section class="card">
+    <h2>بخش دوم: تقسیم عدد ۱۰ رقمی بر عدد ۲ رقمی</h2>
+    <div class="numbers">
+      <div class="number">عدد ۱۰ رقمی<div class="value" id="num3">—</div></div>
+      <div class="number">عدد ۲ رقمی<div class="value" id="num4">—</div></div>
+    </div>
+    <div class="result" id="divisionResult">برای تولید اعداد، روی دکمه بزنید.</div>
+    <button onclick="generateDivision()">تولید اعداد و محاسبه تقسیم</button>
+  </section>
+</main>
+
+<script>
+  function randomInteger(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function formatNumber(value) {
+    return value.toLocaleString('en-US');
+  }
+
+  function generateMultiplication() {
+    const a = randomInteger(10000, 99999);
+    const b = randomInteger(10000, 99999);
+    document.getElementById('num1').textContent = formatNumber(a);
+    document.getElementById('num2').textContent = formatNumber(b);
+
+    const product = a * b;
+    document.getElementById('multiplyResult').innerHTML =
+      `حاصل ضرب: <strong class="ltr">${formatNumber(a)} × ${formatNumber(b)} = ${formatNumber(product)}</strong>`;
+
+    let rows = '<table><thead><tr><th>رقم عدد دوم</th><th>محاسبه</th><th>نتیجه</th></tr></thead><tbody>';
+    for (const digit of String(b)) {
+      const partial = a * Number(digit);
+      rows += `<tr><td>${digit}</td><td><span class="ltr">${formatNumber(a)} × ${digit}</span></td><td><strong class="ltr">${formatNumber(partial)}</strong></td></tr>`;
+    }
+    rows += '</tbody></table>';
+    document.getElementById('digitResults').innerHTML = rows;
+  }
+
+  function generateDivision() {
+    const a = randomInteger(1000000000, 9999999999);
+    const b = randomInteger(10, 99);
+    const quotient = Math.floor(a / b);
+    const remainder = a % b;
+    const decimal = (a / b).toFixed(6);
+
+    document.getElementById('num3').textContent = formatNumber(a);
+    document.getElementById('num4').textContent = formatNumber(b);
+    document.getElementById('divisionResult').innerHTML =
+      `<div>نتیجه تقسیم: <strong class="ltr">${formatNumber(a)} ÷ ${b} = ${decimal}</strong></div>
+       <div>خارج‌قسمت صحیح: <strong class="ltr">${formatNumber(quotient)}</strong></div>
+       <div>باقی‌مانده: <strong class="ltr">${remainder}</strong></div>`;
+  }
+
+  // نمایش یک نمونه از هر بخش در ابتدای اجرا
+  generateMultiplication();
+  generateDivision();
+</script>
+</body>
+</html>
